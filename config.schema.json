@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "hidden": {
+      "type": "boolean",
+      "default": true,
+      "description": "Hide the module display text"
+    },
+    "text": {
+      "type": "string",
+      "default": "WebSpeechTTS",
+      "description": "Text shown when the module is visible or idle"
+    },
+    "speechLang": {
+      "type": "string",
+      "default": "",
+      "description": "Speech locale such as en-US or de-DE"
+    },
+    "speechVoice": {
+      "type": "string",
+      "default": "",
+      "description": "Browser voice name; leave empty for automatic selection"
+    },
+    "speechRate": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10,
+      "default": 1,
+      "description": "Speech rate"
+    },
+    "speechPitch": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2,
+      "default": 1,
+      "description": "Speech pitch"
+    },
+    "speechVolume": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 1,
+      "description": "Speech volume"
+    },
+    "translationLang": {
+      "type": "string",
+      "default": "",
+      "description": "Translation language; leave empty to derive it from speechLang"
+    },
+    "service": {
+      "type": "object",
+      "properties": {
+        "speechLang": { "type": "string" },
+        "speechVoice": { "type": "string" },
+        "speechRate": { "type": "number", "minimum": 0.1, "maximum": 10 },
+        "speechPitch": { "type": "number", "minimum": 0, "maximum": 2 },
+        "speechVolume": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "description": "Optional speech service overrides"
+    },
+    "producers": {
+      "type": "object",
+      "default": {
+        "greeting": { "enabled": true, "delay": 10000 },
+        "keyboard": {
+          "enabled": true,
+          "shortcuts": { "greeting": "g", "stop": "s", "time": "t" }
+        },
+        "publicTransport": { "enabled": false, "shortcut": "d" }
+      },
+      "properties": {
+        "greeting": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "delay": { "type": "integer", "minimum": 0, "default": 10000 }
+          },
+          "description": "Greeting at startup"
+        },
+        "keyboard": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "shortcuts": {
+              "type": "object",
+              "properties": {
+                "greeting": { "type": "string", "default": "g" },
+                "stop": { "type": "string", "default": "s" },
+                "time": { "type": "string", "default": "t" }
+              },
+              "description": "Keyboard shortcut names"
+            }
+          },
+          "description": "Keyboard producer"
+        },
+        "publicTransport": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean", "default": false },
+            "shortcut": { "type": "string", "default": "d" }
+          },
+          "description": "MMM-PublicTransportHafas producer"
+        }
+      },
+      "description": "Speech producer configuration"
+    }
+  }
+}

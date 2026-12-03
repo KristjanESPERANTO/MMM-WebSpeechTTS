@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.4](https://github.com/KristjanESPERANTO/MMM-WebSpeechTTS/compare/v0.1.3...v0.1.4) (2026-12-03)
+
+### Added
+
+* **config:** add module config schema ([92e0cf4](https://github.com/KristjanESPERANTO/MMM-WebSpeechTTS/commit/92e0cf46506d726122a8679d7a1a85bf11b49301))
+
+### Chores
+
+* convert changelog config to mjs ([3d798df](https://github.com/KristjanESPERANTO/MMM-WebSpeechTTS/commit/3d798df17f271664aaf9cdd15e7b9c36a8785d60))
+* update devDependencies ([9f603a6](https://github.com/KristjanESPERANTO/MMM-WebSpeechTTS/commit/9f603a655d10cff9227dfbfa3393ac6bf7230c5e))
+
+### Code Refactoring
+
+* adapt code base to new linter rules ([c5b6b11](https://github.com/KristjanESPERANTO/MMM-WebSpeechTTS/commit/c5b6b110992b4e5de817ecab692674b4bb96a6f3))
+
 ## [0.1.3](https://github.com/KristjanESPERANTO/MMM-WebSpeechTTS/compare/v0.1.2...v0.1.3) (2026-10-11)
 
 ### Fixed

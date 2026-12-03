@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import {runInNewContext} from "node:vm";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import test from "node:test";
 
 const moduleSource = readFileSync(new URL("../MMM-WebSpeechTTS.js", import.meta.url), "utf8");
@@ -19,11 +19,11 @@ const loadModule = (moduleConfig = {}, mirrorConfig = {}) => {
         definition = moduleDefinition;
       }
     },
-    document: {createElement: () => ({style: {}})},
+    document: { createElement: () => ({ style: {} }) },
     window: {}
   };
   runInNewContext(moduleSource, context);
-  return Object.assign(Object.create(definition), {config: moduleConfig});
+  return Object.assign(Object.create(definition), { config: moduleConfig });
 };
 
 const loadService = () => {
@@ -50,14 +50,14 @@ const loadService = () => {
     }
   }
   const context = {
-    Log: {error: () => null, log: () => null},
-    window: {SpeechSynthesisUtterance: FakeUtterance, speechSynthesis}
+    Log: { error: () => null, log: () => null },
+    window: { SpeechSynthesisUtterance: FakeUtterance, speechSynthesis }
   };
   runInNewContext(serviceSource, context);
   const service = new context.window.MMMWebSpeechTtsService({
-    callbacks: {onEnd: (job) => endedJobs.push(job)}
+    callbacks: { onEnd: (job) => endedJobs.push(job) }
   });
-  return {endedJobs, service, utterances};
+  return { endedJobs, service, utterances };
 };
 
 const loadKeyboardProducer = () => {
@@ -69,7 +69,7 @@ const loadKeyboardProducer = () => {
   };
   const helpers = {
     getGreetingString: () => "Greeting",
-    getProducerConfig: () => ({enabled: true}),
+    getProducerConfig: () => ({ enabled: true }),
     getTimeAnnouncementString: () => "Time",
     onReady: (callback) => callback(api)
   };
@@ -79,14 +79,14 @@ const loadKeyboardProducer = () => {
         keydownHandler = callback;
       }
     },
-    window: {MMMWebSpeechTtsHelpers: helpers}
+    window: { MMMWebSpeechTtsHelpers: helpers }
   };
   runInNewContext(keyboardSource, context);
-  return {actions, keydownHandler};
+  return { actions, keydownHandler };
 };
 
 test("service config resolves language and clamps numeric options", () => {
-  const module = loadModule({speechRate: 20, speechPitch: -1, speechVolume: 2}, {locale: " de-DE "});
+  const module = loadModule({ speechRate: 20, speechPitch: -1, speechVolume: 2 }, { locale: " de-DE " });
 
   assert.deepEqual(toPlainObject(module.buildServiceConfig()), {
     speechLang: "de-DE",
@@ -98,7 +98,7 @@ test("service config resolves language and clamps numeric options", () => {
 });
 
 test("producer config deep-merges nested shortcut overrides", () => {
-  const module = loadModule({producers: {keyboard: {shortcuts: {greeting: "h"}}}});
+  const module = loadModule({ producers: { keyboard: { shortcuts: { greeting: "h" } } } });
   const producers = module.buildProducerConfig();
 
   assert.equal(producers.keyboard.shortcuts.greeting, "h");
@@ -109,9 +109,9 @@ test("producer config deep-merges nested shortcut overrides", () => {
 test("job normalization applies service defaults and generates an id", () => {
   const module = loadModule();
   module.identifier = "tts";
-  module.serviceConfig = {speechLang: "en-US", speechVoice: "Voice", speechRate: 1.2, speechPitch: 0.8, speechVolume: 0.7};
+  module.serviceConfig = { speechLang: "en-US", speechVoice: "Voice", speechRate: 1.2, speechPitch: 0.8, speechVolume: 0.7 };
 
-  const job = module.normalizeJob({text: "Hello"}, "notification");
+  const job = module.normalizeJob({ text: "Hello" }, "notification");
 
   assert.match(job.id, /^tts-job-\d+-1$/u);
   assert.equal(job.lang, "en-US");
@@ -123,7 +123,7 @@ test("job normalization applies service defaults and generates an id", () => {
 });
 
 test("visible speech text is rendered as text, not HTML", () => {
-  const module = loadModule({hidden: false});
+  const module = loadModule({ hidden: false });
   const speechText = "<img src=x onerror=alert(1)>";
   module.displayText = speechText;
 
@@ -133,42 +133,42 @@ test("visible speech text is rendered as text, not HTML", () => {
 });
 
 test("keyboard shortcuts ignore editable targets", () => {
-  const {actions, keydownHandler} = loadKeyboardProducer();
+  const { actions, keydownHandler } = loadKeyboardProducer();
 
   for (const tagName of ["INPUT", "TEXTAREA", "SELECT"]) {
-    keydownHandler({key: "g", target: {tagName}});
+    keydownHandler({ key: "g", target: { tagName } });
   }
-  keydownHandler({key: "g", target: {isContentEditable: true}});
+  keydownHandler({ key: "g", target: { isContentEditable: true } });
 
   assert.equal(actions.length, 0);
 });
 
 test("keyboard shortcuts ignore modifiers, handled events, and IME input", () => {
-  const {actions, keydownHandler} = loadKeyboardProducer();
+  const { actions, keydownHandler } = loadKeyboardProducer();
 
   for (const modifier of ["ctrlKey", "altKey", "metaKey", "shiftKey"]) {
-    keydownHandler({key: "g", [modifier]: true});
+    keydownHandler({ key: "g", [modifier]: true });
   }
-  keydownHandler({key: "g", defaultPrevented: true});
-  keydownHandler({key: "g", isComposing: true});
+  keydownHandler({ key: "g", defaultPrevented: true });
+  keydownHandler({ key: "g", isComposing: true });
 
   assert.equal(actions.length, 0);
 });
 
 test("keyboard shortcuts still run outside editable contexts", () => {
-  const {actions, keydownHandler} = loadKeyboardProducer();
+  const { actions, keydownHandler } = loadKeyboardProducer();
 
-  keydownHandler({key: "g", target: {tagName: "BODY"}});
+  keydownHandler({ key: "g", target: { tagName: "BODY" } });
 
   assert.equal(actions.length, 1);
   assert.equal(actions[0].text, "Greeting");
 });
 
 test("service processes queued speech in FIFO order", () => {
-  const {endedJobs, service, utterances} = loadService();
+  const { endedJobs, service, utterances } = loadService();
 
-  service.enqueue({id: "first", text: "First"});
-  service.enqueue({id: "second", text: "Second"});
+  service.enqueue({ id: "first", text: "First" });
+  service.enqueue({ id: "second", text: "Second" });
   assert.equal(utterances.length, 1);
   assert.equal(service.queue.length, 1);
 
@@ -180,10 +180,10 @@ test("service processes queued speech in FIFO order", () => {
 });
 
 test("stopping the active job starts the next queued job", () => {
-  const {endedJobs, service, utterances} = loadService();
+  const { endedJobs, service, utterances } = loadService();
 
-  service.enqueue({id: "active", text: "Active"});
-  service.enqueue({id: "next", text: "Next"});
+  service.enqueue({ id: "active", text: "Active" });
+  service.enqueue({ id: "next", text: "Next" });
   service.stop("active");
 
   assert.equal(endedJobs[0].id, "active");
@@ -193,12 +193,12 @@ test("stopping the active job starts the next queued job", () => {
 });
 
 test("late events from stopped speech do not finish the next job", () => {
-  const {endedJobs, service, utterances} = loadService();
+  const { endedJobs, service, utterances } = loadService();
 
-  service.enqueue({id: "active", text: "Active"});
-  service.enqueue({id: "next", text: "Next"});
+  service.enqueue({ id: "active", text: "Active" });
+  service.enqueue({ id: "next", text: "Next" });
   service.stop("active");
-  utterances[0].dispatch("error", {error: "interrupted"});
+  utterances[0].dispatch("error", { error: "interrupted" });
 
   assert.equal(service.currentJob.id, "next");
   assert.equal(endedJobs.length, 1);

@@ -74,14 +74,14 @@
     const minutes = now.getMinutes();
 
     if (minutes === 0) {
-      return translate("TIME_ANNOUNCEMENT_FULL_HOUR", {hours});
+      return translate("TIME_ANNOUNCEMENT_FULL_HOUR", { hours });
     }
 
     if (minutes === 1) {
-      return translate("TIME_ANNOUNCEMENT_ONE_MINUTE", {hours, minutes});
+      return translate("TIME_ANNOUNCEMENT_ONE_MINUTE", { hours, minutes });
     }
 
-    return translate("TIME_ANNOUNCEMENT", {hours, minutes});
+    return translate("TIME_ANNOUNCEMENT", { hours, minutes });
   };
 
   const combineGreetingAndTime = () => {

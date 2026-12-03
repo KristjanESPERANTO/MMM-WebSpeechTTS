@@ -236,13 +236,13 @@ Module.register("MMM-WebSpeechTTS", {
       },
       callbacks: {
         onVoices: (voices, requestId) => {
-          this.sendNotification("WEB_SPEECH_TTS_VOICES_LIST", {voices, requestId});
+          this.sendNotification("WEB_SPEECH_TTS_VOICES_LIST", { voices, requestId });
         },
         onStart: (job) => {
           this.currentJobId = job.id;
           this.displayText = job.text;
           this.updateDom();
-          this.sendNotification("WEB_SPEECH_TTS_STARTED", {id: job.id, text: job.text});
+          this.sendNotification("WEB_SPEECH_TTS_STARTED", { id: job.id, text: job.text });
         },
         onEnd: (job) => {
           if (this.currentJobId === job.id) {
@@ -252,7 +252,7 @@ Module.register("MMM-WebSpeechTTS", {
               this.updateDom();
             }
           }
-          this.sendNotification("WEB_SPEECH_TTS_ENDED", {id: job.id, text: job.text, reason: job.reason, error: job.error});
+          this.sendNotification("WEB_SPEECH_TTS_ENDED", { id: job.id, text: job.text, reason: job.reason, error: job.error });
         }
       }
     });
@@ -351,7 +351,7 @@ Module.register("MMM-WebSpeechTTS", {
   },
 
   mergeDeep (target, source) {
-    const result = {...target};
+    const result = { ...target };
     for (const key of Object.keys(source)) {
       const sourceValue = source[key];
       if (sourceValue && typeof sourceValue === "object" && !Array.isArray(sourceValue)) {

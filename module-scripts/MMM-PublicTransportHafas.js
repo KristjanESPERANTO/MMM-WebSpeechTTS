@@ -77,7 +77,7 @@
     }
 
     let description = "";
-    description += `${translate("DEPARTURES_COUNT", {count: counter})}\n`;
+    description += `${translate("DEPARTURES_COUNT", { count: counter })}\n`;
     description += rowsAnnouncement;
     return description;
   };

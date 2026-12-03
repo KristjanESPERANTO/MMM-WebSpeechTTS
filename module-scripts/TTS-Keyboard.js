@@ -27,7 +27,7 @@
 
   const handleGreeting = (api) => {
     const text = helpers.getGreetingString();
-    api.say({text, source: "keyboard-greeting"});
+    api.say({ text, source: "keyboard-greeting" });
   };
 
   const handleStop = (api) => {
@@ -36,7 +36,7 @@
 
   const handleTime = (api) => {
     const text = helpers.getTimeAnnouncementString();
-    api.say({text, source: "keyboard-time"});
+    api.say({ text, source: "keyboard-time" });
   };
 
   helpers.onReady((api) => {

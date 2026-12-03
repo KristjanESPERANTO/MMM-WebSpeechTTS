@@ -99,7 +99,7 @@
         this.pendingVoiceRequests.push(id);
         window.speechSynthesis.addEventListener("voiceschanged", () => {
           this.flushPendingVoiceRequests();
-        }, {once: true});
+        }, { once: true });
         return;
       }
 
@@ -188,7 +188,7 @@
           return;
         }
         if (this.callbacks.onStart) {
-          this.callbacks.onStart({...activeJob});
+          this.callbacks.onStart({ ...activeJob });
         }
       });
 
